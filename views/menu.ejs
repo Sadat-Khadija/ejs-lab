@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <!-- Title can be simple or include the restaurant name -->
+  <title>Full Menu — <%= restaurantName %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <%- include('./partials/nav') %>
+
+  <main style="max-width:900px; margin: 1rem auto; padding: 0 1rem;">
+    <h1>Full Menu</h1>
+
+    <!--
+      BEGINNER NOTE:
+      "menu" is an array of items passed from server.js.
+      We'll show each item's basic info using a simple loop.
+    -->
+
+    <!-- Level-Up: Group items by category with simple headings -->
+    <section>
+      <h2>Mains</h2>
+      <ul>
+        <% menu.filter(item => item.category === 'mains').forEach(item => { %>
+          <li style="margin-bottom: 0.75rem;">
+            <strong><%= item.name %></strong>
+            <div>Price: $<%= item.price.toFixed(2) %></div>
+            <div>Rating: <%= item.rating %> / 5</div>
+            <div><em><%= item.details %></em></div>
+          </li>
+        <% }) %>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Desserts</h2>
+      <ul>
+        <% menu.filter(item => item.category === 'desserts').forEach(item => { %>
+          <li style="margin-bottom: 0.75rem;">
+            <strong><%= item.name %></strong>
+            <div>Price: $<%= item.price.toFixed(2) %></div>
+            <div>Rating: <%= item.rating %> / 5</div>
+            <div><em><%= item.details %></em></div>
+          </li>
+        <% }) %>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Sides</h2>
+      <ul>
+        <% menu.filter(item => item.category === 'sides').forEach(item => { %>
+          <li style="margin-bottom: 0.75rem;">
+            <strong><%= item.name %></strong>
+            <div>Price: $<%= item.price.toFixed(2) %></div>
+            <div>Rating: <%= item.rating %> / 5</div>
+            <div><em><%= item.details %></em></div>
+          </li>
+        <% }) %>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

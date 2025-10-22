@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= RESTAURANT.name %></title>
+    <link rel="stylesheet" href="/public/styles.css">
+</head>
+<body>
+  <!-- Include the nav bar at the top of the body -->
+  <%- include('./partials/nav') %>
+
+  <main style="max-width:800px; margin: 1rem auto; padding: 0 1rem;">
+    <h1>Home Page</h1>
+
+    <!-- Show restaurant details using EJS output tags -->
+    <h2><%= RESTAURANT.name %></h2>
+    <p><strong>Address:</strong> <%= RESTAURANT.address %></p>
+    <p><strong>Phone:</strong> <%= RESTAURANT.phone %></p>
+
+    <!-- Conditional: open/closed message -->
+    <% if (RESTAURANT.isOpen) { %>
+      <p style="color: green; font-weight: bold;">Yes we are open!</p>
+    <% } else { %>
+      <p style="color: red; font-weight: bold;">Sorry, we are closed.</p>
+    <% } %>
+
+    <p>Welcome to our bistro! Use the navigation above to explore our menu.</p>
+  </main>
+</body>
+</html>
